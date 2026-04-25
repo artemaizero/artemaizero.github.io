@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARTEMAIZERO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --negro: #0a0a0a;
+      --rojo: #c0001a;
+      --rojo-suave: #8a0013;
+      --blanco: #f0ebe3;
+      --gris: #1a1a1a;
+      --gris-medio: #2e2e2e;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'Cormorant Garamond', serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--negro);
+      color: var(--blanco);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      cursor: crosshair;
+    }
+
+    /* CURSOR PERSONALIZADO */
+    a, button { cursor: crosshair; }
+
+    /* BARRA DE NAVEGACIÓN */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 3rem;
+      background: rgba(10,10,10,0.92);
+      border-bottom: 1px solid var(--rojo-suave);
+      backdrop-filter: blur(6px);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      letter-spacing: 0.15em;
+      color: var(--blanco);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--rojo); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--blanco);
+      text-decoration: none;
+      opacity: 0.7;
+      transition: opacity 0.3s, color 0.3s;
+    }
+
+    .nav-links a:hover { opacity: 1; color: var(--rojo); }
+
+    /* HERO */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 4rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a0005 60%, #0a0a0a 100%);
+    }
+
+    .hero-line {
+      position: absolute;
+      top: 0;
+      left: 40%;
+      width: 1px;
+      height: 100%;
+      background: var(--rojo-suave);
+      opacity: 0.3;
+    }
+
+    .hero-line-h {
+      position: absolute;
+      top: 30%;
+      left: 0;
+      height: 1px;
+      width: 100%;
+      background: var(--rojo-suave);
+      opacity: 0.15;
+    }
+
+    .hero-content { position: relative; z-index: 2; max-width: 900px; }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      color: var(--rojo);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.8s forwards 0.2s;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(5rem, 14vw, 13rem);
+      line-height: 0.88;
+      letter-spacing: 0.02em;
+      color: var(--blanco);
+      opacity: 0;
+      animation: fadeUp 0.9s forwards 0.4s;
+    }
+
+    .hero-title span { color: var(--rojo); }
+
+    .hero-sub {
+      margin-top: 2rem;
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--blanco);
+      opacity: 0;
+      animation: fadeUp 0.9s forwards 0.7s;
+      max-width: 500px;
+      line-height: 1.6;
+    }
+
+    .hero-cta {
+      margin-top: 2.5rem;
+      display: flex;
+      gap: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s forwards 1s;
+    }
+
+    .btn {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.85rem 2rem;
+      border: 1px solid;
+      transition: all 0.3s;
+    }
+
+    .btn-primary {
+      background: var(--rojo);
+      border-color: var(--rojo);
+      color: var(--blanco);
+    }
+
+    .btn-primary:hover { background: var(--rojo-suave); border-color: var(--rojo-suave); }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--blanco);
+      color: var(--blanco);
+    }
+
+    .btn-outline:hover { border-color: var(--rojo); color: var(--rojo); }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      right: 3rem;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      color: var(--blanco);
+      opacity: 0.3;
+      writing-mode: vertical-rl;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-transform: uppercase;
+    }
+
+    .hero-scroll::after {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 60px;
+      background: var(--rojo);
+      opacity: 0.5;
+    }
+
+    /* SECCIONES */
+    section { padding: 7rem 3rem; }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.4em;
+      color: var(--rojo);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      letter-spacing: 0.05em;
+      color: var(--blanco);
+      margin-bottom: 3rem;
+    }
+
+    /* PORTFOLIO GRID */
+    #portfolio { background: var(--negro); }
+
+    .portfolio-filters {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: transparent;
+      border: 1px solid var(--gris-medio);
+      color: var(--blanco);
+      padding: 0.5rem 1.2rem;
+      transition: all 0.3s;
+      opacity: 0.6;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      border-color: var(--rojo);
+      color: var(--rojo);
+      opacity: 1;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5px;
+    }
+
+    .portfolio-item {
+      position: relative;
+      aspect-ratio: 4/5;
+      overflow: hidden;
+      background: var(--gris);
+    }
+
+    .portfolio-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      filter: grayscale(20%);
+    }
+
+    .portfolio-item:hover img { transform: scale(1.06); filter: grayscale(0%); }
+
+    .portfolio-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10,10,10,0.75);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+
+    .portfolio-overlay h3 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      letter-spacing: 0.05em;
+      color: var(--blanco);
+    }
+
+    .portfolio-overlay p {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--rojo);
+      text-transform: uppercase;
+      margin-top: 0.3rem;
+    }
+
+    .portfolio-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--gris-medio);
+      letter-spacing: 0.2em;
+      border: 1px dashed var(--gris-medio);
+    }
+
+    /* SOBRE EL ARTISTA */
+    #sobre {
+      background: var(--gris);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .sobre-img {
+      aspect-ratio: 3/4;
+      background: var(--negro);
+      border: 1px solid var(--gris-medio);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--gris-medio);
+      letter-spacing: 0.2em;
+    }
+
+    .sobre-texto p {
+      font-size: 1.15rem;
+      line-height: 1.8;
+      color: var(--blanco);
+      opacity: 0.85;
+      margin-bottom: 1.5rem;
+    }
+
+    .sobre-datos {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      border-left: 2px solid var(--rojo);
+      padding-left: 1.5rem;
+    }
+
+    .sobre-dato {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      color: var(--blanco);
+      opacity: 0.6;
+      text-transform: uppercase;
+    }
+
+    .sobre-dato span { color: var(--rojo); opacity: 1; }
+
+    /* TIENDA */
+    #tienda { background: var(--negro); }
+
+    .tienda-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .tienda-item {
+      background: var(--gris);
+      border: 1px solid var(--gris-medio);
+      transition: border-color 0.3s;
+    }
+
+    .tienda-item:hover { border-color: var(--rojo); }
+
+    .tienda-img {
+      aspect-ratio: 1;
+      background: var(--negro);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--gris-medio);
+      letter-spacing: 0.15em;
+    }
+
+    .tienda-info { padding: 1.2rem; }
+
+    .tienda-info h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      letter-spacing: 0.05em;
+      color: var(--blanco);
+    }
+
+    .tienda-info p {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      color: var(--blanco);
+      opacity: 0.5;
+      text-transform: uppercase;
+      margin-top: 0.3rem;
+    }
+
+    .tienda-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+    }
+
+    .tienda-precio {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--rojo);
+      letter-spacing: 0.1em;
+    }
+
+    .tienda-btn {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: transparent;
+      border: 1px solid var(--rojo);
+      color: var(--rojo);
+      padding: 0.4rem 1rem;
+      transition: all 0.3s;
+    }
+
+    .tienda-btn:hover { background: var(--rojo); color: var(--blanco); }
+
+    /* CONTACTO */
+    #contacto {
+      background: var(--gris);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contacto-info p {
+      font-size: 1.15rem;
+      line-height: 1.8;
+      opacity: 0.7;
+      margin-bottom: 2rem;
+    }
+
+    .contacto-links { display: flex; flex-direction: column; gap: 1rem; }
+
+    .contacto-link {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--blanco);
+      text-decoration: none;
+      opacity: 0.6;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: opacity 0.3s, color 0.3s;
+    }
+
+    .contacto-link::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--rojo);
+    }
+
+    .contacto-link:hover { opacity: 1; color: var(--rojo); }
+
+    .contacto-form { display: flex; flex-direction: column; gap: 1.2rem; }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+    .form-group label {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      color: var(--rojo);
+      text-transform: uppercase;
+    }
+
+    .form-group input, .form-group textarea {
+      background: var(--negro);
+      border: 1px solid var(--gris-medio);
+      color: var(--blanco);
+      padding: 0.8rem 1rem;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s;
+      resize: none;
+    }
+
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--rojo); }
+
+    .form-group textarea { min-height: 120px; }
+
+    /* FOOTER */
+    footer {
+      background: var(--negro);
+      border-top: 1px solid var(--gris-medio);
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      letter-spacing: 0.15em;
+      color: var(--blanco);
+    }
+
+    .footer-logo span { color: var(--rojo); }
+
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      color: var(--blanco);
+      opacity: 0.3;
+      text-transform: uppercase;
+    }
+
+    /* ANIMACIONES */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      section { padding: 5rem 1.5rem; }
+      .hero { padding: 2rem 1.5rem; }
+      #sobre { grid-template-columns: 1fr; gap: 2rem; }
+      #contacto { grid-template-columns: 1fr; gap: 2rem; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">ARTE<span>MAIZERO</span></a>
+    <ul class="nav-links">
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#sobre">Artista</a></li>
+      <li><a href="#tienda">Tienda</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-line"></div>
+    <div class="hero-line-h"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Arte · Obra · Objeto</p>
+      <h1 class="hero-title">ARTE<span>MAIZERO</span></h1>
+      <p class="hero-sub">Obra plástica que habita entre la forma y el símbolo.</p>
+      <div class="hero-cta">
+        <a href="#portfolio" class="btn btn-primary">Ver Portfolio</a>
+        <a href="#tienda" class="btn btn-outline">Adquirir Obra</a>
+      </div>
+    </div>
+    <div class="hero-scroll">Scroll</div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <p class="section-label">— Obra</p>
+    <h2 class="section-title">Portfolio</h2>
+    <div class="portfolio-filters">
+      <button class="filter-btn active">Todo</button>
+      <button class="filter-btn">Series</button>
+      <button class="filter-btn">Proyectos</button>
+      <button class="filter-btn">Técnica Mixta</button>
+      <button class="filter-btn">Piezas Únicas</button>
+    </div>
+    <div class="portfolio-grid">
+      <!-- Reemplaza estas piezas con tus imágenes reales -->
+      <!-- Ejemplo de cómo añadir una obra: -->
+      <!--
+      <div class="portfolio-item">
+        <img src="ruta/a/tu/imagen.jpg" alt="Nombre de la obra" />
+        <div class="portfolio-overlay">
+          <h3>Nombre Obra</h3>
+          <p>Serie · Técnica · Año</p>
+        </div>
+      </div>
+      -->
+      <div class="portfolio-item"><div class="portfolio-placeholder">[ Obra 01 ]</div></div>
+      <div class="portfolio-item"><div class="portfolio-placeholder">[ Obra 02 ]</div></div>
+      <div class="portfolio-item"><div class="portfolio-placeholder">[ Obra 03 ]</div></div>
+      <div class="portfolio-item"><div class="portfolio-placeholder">[ Obra 04 ]</div></div>
+      <div class="portfolio-item"><div class="portfolio-placeholder">[ Obra 05 ]</div></div>
+      <div class="portfolio-item"><div class="portfolio-placeholder">[ Obra 06 ]</div></div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="sobre-img">[ Foto del artista ]</div>
+    <div class="sobre-texto">
+      <p class="section-label">— El artista</p>
+      <h2 class="section-title">Sobre<br/>Artemaizero</h2>
+      <p>Escribe aquí una breve presentación del artista: su visión, su proceso creativo, lo que mueve su obra.</p>
+      <p>Puedes incluir su formación, influencias, o simplemente una declaración de intenciones sobre su práctica artística.</p>
+      <div class="sobre-datos">
+        <p class="sobre-dato">Ubicación · <span>Colombia</span></p>
+        <p class="sobre-dato">Disciplina · <span>Artes Plásticas</span></p>
+        <p class="sobre-dato">Disponible para · <span>Exposiciones, Colaboraciones</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIENDA -->
+  <section id="tienda">
+    <p class="section-label">— Adquirir</p>
+    <h2 class="section-title">Tienda</h2>
+    <div class="tienda-grid">
+      <!-- Reemplaza con tus obras disponibles -->
+      <div class="tienda-item">
+        <div class="tienda-img">[ Imagen obra ]</div>
+        <div class="tienda-info">
+          <h3>Título Obra</h3>
+          <p>Técnica · Dimensiones · Año</p>
+          <div class="tienda-footer">
+            <span class="tienda-precio">$ —</span>
+            <button class="tienda-btn">Consultar</button>
+          </div>
+        </div>
+      </div>
+      <div class="tienda-item">
+        <div class="tienda-img">[ Imagen obra ]</div>
+        <div class="tienda-info">
+          <h3>Título Obra</h3>
+          <p>Técnica · Dimensiones · Año</p>
+          <div class="tienda-footer">
+            <span class="tienda-precio">$ —</span>
+            <button class="tienda-btn">Consultar</button>
+          </div>
+        </div>
+      </div>
+      <div class="tienda-item">
+        <div class="tienda-img">[ Imagen obra ]</div>
+        <div class="tienda-info">
+          <h3>Título Obra</h3>
+          <p>Técnica · Dimensiones · Año</p>
+          <div class="tienda-footer">
+            <span class="tienda-precio">$ —</span>
+            <button class="tienda-btn">Consultar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="contacto-info">
+      <p class="section-label">— Contacto</p>
+      <h2 class="section-title">Hablemos</h2>
+      <p>Para adquirir obra, proponer colaboraciones, exposiciones o cualquier consulta.</p>
+      <div class="contacto-links">
+        <a href="mailto:tu@correo.com" class="contacto-link">tu@correo.com</a>
+        <a href="https://instagram.com/artemaizero" target="_blank" class="contacto-link">Instagram</a>
+      </div>
+    </div>
+    <form class="contacto-form" onsubmit="return false;">
+      <div class="form-group">
+        <label>Nombre</label>
+        <input type="text" placeholder="Tu nombre" />
+      </div>
+      <div class="form-group">
+        <label>Correo</label>
+        <input type="email" placeholder="tu@correo.com" />
+      </div>
+      <div class="form-group">
+        <label>Mensaje</label>
+        <textarea placeholder="Cuéntame sobre tu interés..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width: fit-content;">Enviar mensaje</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">ARTE<span>MAIZERO</span></div>
+    <p class="footer-copy">© 2025 Artemaizero · Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+    // Filtros de portfolio
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
